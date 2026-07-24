@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import { Toaster } from "sonner";
 import "@/App.css";
 
+import Preloader from "@/components/portfolio/Preloader";
 import Cursor from "@/components/portfolio/Cursor";
 import Nav from "@/components/portfolio/Nav";
 import Hero from "@/components/portfolio/Hero";
@@ -15,7 +16,10 @@ import Contact from "@/components/portfolio/Contact";
 import Footer from "@/components/portfolio/Footer";
 
 function App() {
+  const [loaded, setLoaded] = useState(false);
+
   useEffect(() => {
+    if (!loaded) return;
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
@@ -38,23 +42,28 @@ function App() {
       lenis.destroy();
       window.__lenis = null;
     };
-  }, []);
+  }, [loaded]);
 
   return (
     <div className="App bg-[var(--bg)] text-white min-h-screen selection:bg-[var(--accent)]" data-testid="portfolio-app">
+      <Preloader onDone={() => setLoaded(true)} />
       <div className="noise-overlay" />
       <Cursor />
-      <Nav />
-      <main>
-        <Hero />
-        <Manifesto />
-        <Marquee />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
+      {loaded && (
+        <>
+          <Nav />
+          <main>
+            <Hero />
+            <Manifesto />
+            <Marquee />
+            <Skills />
+            <Projects />
+            <Experience />
+            <Contact />
+          </main>
+          <Footer />
+        </>
+      )}
       <Toaster
         theme="dark"
         position="bottom-right"
