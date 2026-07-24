@@ -1,0 +1,25 @@
+{
+  "summary": "Latency-sensitive smoke test of Menelik Asfaw 3D portfolio. Backend endpoints (/api/, /api/contact, /api/status) all pass including validation and Mongo persistence. Frontend loads cleanly with 0 console errors, all sections render, 3D canvas mounts, nav smooth-scroll works, contact form submits with 200 and shows success toast + resets. Email via Emergent proxy returned status:'success'.",
+  "tested_scope": ["backend", "frontend", "integration"],
+  "passed": [
+    "GET /api/ -> 200 {message: 'Hello World'}",
+    "POST /api/contact valid payload -> 200 {status:'success', message:'Thanks for reaching out...'}",
+    "POST /api/contact invalid email -> 422 with pydantic validation detail",
+    "POST + GET /api/status -> 200, status_checks persisted",
+    "Mongo contact_messages persistence verified (2 docs, latest matches smoke payload)",
+    "Homepage loads, 0 console errors",
+    "Hero renders 'MENELIK GEDION ASFAW' and data-testid='hero-3d-canvas' present",
+    "All sections present: about-section, skills-section, work-section, experience-section, contact-section",
+    "9 skill tiles, project cards rendered (6 project-* testids covering 3 projects)",
+    "Nav testids present (nav-about, nav-skills, nav-work, nav-experience, nav-contact, nav-cta) and nav-contact smooth-scrolls to contact-section",
+    "Social links social-linkedin (linkedin.com/in/menelik-asfaw-226388140) and social-github (github.com/mini96) with valid hrefs",
+    "Contact form submit: POST /api/contact -> 200 success body, form fields reset, toast 'Thanks for reaching out. I'll get back to you soon.' visible",
+    "Footer + marquee/branding rendered ('Menelik Gedion Asfaw', '2026 - DESIGNED & BUILT WITH INTENT')"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "Email proxy actually delivered (returned 'success' not 'stored'). Lenis smooth-scroll works headless as expected via nav click. No blockers for first finish."
+}
