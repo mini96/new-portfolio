@@ -71,18 +71,18 @@ export const PROJECTS = [
 
 export const EXPERIENCE = [
   {
-    role: "Software Engineer",
-    company: "Droniq GmbH",
-    period: "Apr 2024 — Present",
-    description:
-      "Backend integration and feasibility testing of data transfer between native apps and Droniq's systems — streamlining drone operations.",
-  },
-  {
     role: "Information Technology Officer",
     company: "Lumicare",
-    period: "2023 — 2024",
+    period: "Feb 2026 — Present",
     description:
-      "Owned internal systems, data pipelines and technical operations, keeping the business's technology aligned and reliable.",
+      "Lead the development and optimisation of Lumicare's IT systems with a focus on Zoho automation, workflow design and operational efficiency.",
+  },
+  {
+    role: "Software Engineer",
+    company: "Droniq GmbH",
+    period: "Apr 2024 — Sep 2024",
+    description:
+      "Backend integration and feasibility testing of data transfer between native apps and Droniq's systems — streamlining drone operations.",
   },
   {
     role: "IT Business Partner",

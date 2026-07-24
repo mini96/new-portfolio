@@ -42,7 +42,7 @@ export default function Manifesto() {
             {[
               { k: "Based in", v: PROFILE.location },
               { k: "Focus", v: "Backend · Data · UX" },
-              { k: "Currently", v: "Software Engineer @ Droniq" },
+              { k: "Currently", v: "IT Officer @ Lumicare" },
               { k: "Status", v: "Open to conversations" },
             ].map((item, i) => (
               <Reveal key={item.k} delay={i * 0.1}>
