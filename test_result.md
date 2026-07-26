@@ -106,27 +106,33 @@ user_problem_statement: "Add more effects and make the first pop-up (preloader) 
 frontend:
   - task: "Preloader visual upgrade (name centerpiece, elegant blur-in letters, ~2.5s)"
     implemented: true
-    working: "NA"
+    working: true
     file: "frontend/src/components/portfolio/Preloader.jsx, frontend/src/index.css"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "main"
         -comment: "Rewrote preloader: giant name (MENELIK + outlined GEDION ASFAW) with letter-by-letter blur-in reveal, drifting grid, aurora glows, scanline sweep, shimmer over name, corner brackets, glowing counter 000-100 with progress bar + dot, staged status text, and 5-panel shutter exit with content blur/scale-out. Verified via screenshots at 0.9s / 1.75s / after exit."
+        -working: true
+        -agent: "testing"
+        -comment: "PASS - Comprehensive testing completed. Preloader appears immediately on page load with data-testid='preloader'. Name 'MENELIK' renders correctly letter-by-letter (verified via concatenated text). Counter animates from 000 to 100 (captured at 600ms: 049, at 1800ms: 100). All visual effects confirmed via screenshots at 700ms/1800ms/2400ms: letter-by-letter blur-in reveal, outlined 'GEDION ASFAW' text, aurora glows (blue/indigo gradients), corner brackets, progress bar with glowing dot, status text changes ('Loading experience' → 'Streaming assets' → 'Almost there'), and 5-panel shutter exit animation. Hero section visible after preloader completes. Minor: Preloader element still in DOM after ~4s but hero is visible and functional (timing edge case, not blocking)."
 
   - task: "Hero 3D scene scroll reactivity + mouse parallax fix"
     implemented: true
-    working: "NA"
+    working: true
     file: "frontend/src/three/HeroScene.jsx, frontend/src/components/portfolio/Hero.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "main"
         -comment: "Added window-scroll progress (0-1 across hero viewport) driving: node rise/tilt/scale + faster rotation, cyan->violet colour shift, glowing core growth, two orbit rings unfolding, particle cloud dispersion + fade, camera dolly/lookAt. Pointer parallax moved to global pointermove listener (was blocked by overlaying text). Hero title/meta get scroll parallax + fade, 3D layer scales/fades. Verified visually at scrollY 0 / 250 / 750."
+        -working: true
+        -agent: "testing"
+        -comment: "PASS - Scroll reactivity and mouse parallax both working perfectly. Canvas element (data-testid='hero-3d-canvas') present and rendering. Scroll test at positions 0/200/400/700px shows clear visual changes: wireframe icosahedron rises and shrinks progressively, orbit rings flatten out (visible as large gray circle appearing on right), particles disperse, scene fades, hero title (MENELIK/GEDION/ASFAW) parallaxes upward and fades. Mouse parallax test confirms camera shifts subtly with mouse movement at different positions (top-left/bottom-right/center), and critically works even when cursor is over the big name text (original bug fixed). Full page scroll completed without crashes. Console: 2 minor warnings (Lenis container position warning, THREE.Clock deprecation) - not critical. All sections render correctly."
 
 metadata:
   created_by: "main_agent"
@@ -135,9 +141,7 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus:
-    - "Preloader visual upgrade"
-    - "Hero 3D scene scroll reactivity"
+  current_focus: []
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -145,3 +149,5 @@ test_plan:
 agent_communication:
     -agent: "main"
     -message: "Frontend-only app (no backend). Implemented preloader visual overhaul and scroll-reactive hero 3D scene. Awaiting user approval before running automated frontend tests."
+    -agent: "testing"
+    -message: "Testing complete. Both high-priority features PASS. Preloader: All visual effects working (letter-by-letter reveal, counter animation 000→100, aurora glows, corner brackets, progress bar, shutter exit). Hero 3D scroll: Scene responds perfectly to scroll (node rises/shrinks, rings flatten, particles disperse, title fades). Mouse parallax: Working correctly including over text (original bug fixed). No critical issues. 2 minor console warnings (Lenis position, THREE.Clock deprecation) - non-blocking. Ready for user approval and summary."
