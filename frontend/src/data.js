@@ -1,4 +1,18 @@
 // Portfolio content for Menelik Gedion Asfaw ("Mini")
+
+// Editorial black & white photographic assets
+const U = (id, params) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=80&${params}`;
+
+export const IMAGES = {
+  heroPlates: [
+    { src: U("photo-1533980651624-64b4e0345625", "w=760&h=1140"), fig: "Fig. 01", tag: "Stillness" },
+    { src: U("photo-1647242532745-8bc42cb48a7f", "w=760&h=1140"), fig: "Fig. 02", tag: "Structure" },
+    { src: U("photo-1527576539890-dfa815648363", "w=760&h=1140"), fig: "Fig. 03", tag: "Scale" },
+  ],
+  about: { src: U("photo-1574426414661-32be23a9b6c5", "w=1100&h=1300"), fig: "Fig. 04", tag: "At the desk" },
+  contact: { src: U("photo-1522455155205-fde373f6216c", "w=1200&h=900"), fig: "Fig. 08", tag: "Open invitation" },
+};
+
 export const PROFILE = {
   name: "Menelik Gedion Asfaw",
   shortName: "Mini",
@@ -42,7 +56,7 @@ export const PROJECTS = [
     description:
       "A mid-sized enterprise sought a bespoke lead allocation system built on Deluge — routing every new lead to the right owner automatically.",
     image:
-      "https://images.pexels.com/photos/17483874/pexels-photo-17483874.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.unsplash.com/photo-1529465230221-a0d10e46fcbb?auto=format&fit=crop&q=80&w=1400&h=900",
     link: "https://www.linkedin.com/in/menelik-asfaw-226388140/details/projects/",
   },
   {
@@ -53,7 +67,7 @@ export const PROJECTS = [
     description:
       "A client required all of their data and automation migrated from Hubspot to Zoho CRM — cleanly, with zero downtime and full parity.",
     image:
-      "https://images.pexels.com/photos/17485657/pexels-photo-17485657.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.unsplash.com/photo-1484557052118-f32bd25b45b5?auto=format&fit=crop&q=80&w=1400&h=900",
     link: "https://www.linkedin.com/in/menelik-asfaw-226388140/details/projects/",
   },
   {
@@ -64,7 +78,7 @@ export const PROJECTS = [
     description:
       "Power BI visualizes data for decisions but lacks native Zoho CRM integration. I bridged Zoho's DB into a local Power BI environment for live dashboards.",
     image:
-      "https://images.pexels.com/photos/8134609/pexels-photo-8134609.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.unsplash.com/photo-1561552970-8012d5352355?auto=format&fit=crop&q=80&w=1400&h=900",
     link: "https://www.linkedin.com/in/menelik-asfaw-226388140/details/projects/",
   },
 ];

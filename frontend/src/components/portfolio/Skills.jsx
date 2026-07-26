@@ -5,16 +5,21 @@ import { ChapterHeading } from "./Shared";
 
 export default function Skills() {
   const [active, setActive] = useState(null);
+
   return (
     <section
       id="skills"
-      className="relative border-t border-white/10 py-24 md:py-40 px-6 md:px-12"
+      className="relative py-24 md:py-36 px-6 md:px-12"
+      style={{ borderTop: "1px solid var(--border)" }}
       data-testid="skills-section"
     >
       <div className="mx-auto max-w-[1600px]">
-        <ChapterHeading number={CHAPTERS.skills} title="Toolkit" testid="skills-heading" />
+        <ChapterHeading number={CHAPTERS.skills} title="Toolkit" kicker="Instruments of the trade" testid="skills-heading" />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-white/10">
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+          style={{ borderTop: "1px solid var(--border)", borderLeft: "1px solid var(--border)" }}
+        >
           {SKILLS.map((skill, i) => (
             <motion.div
               key={skill.name}
@@ -26,32 +31,31 @@ export default function Skills() {
               onMouseLeave={() => setActive(null)}
               data-testid={`skill-${skill.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
               data-cursor
-              className="group relative border-b border-r border-white/10 p-8 md:p-10 cursor-default overflow-hidden"
+              className="group relative p-8 md:p-10 cursor-default overflow-hidden"
+              style={{ borderBottom: "1px solid var(--border)", borderRight: "1px solid var(--border)" }}
             >
               <div
-                className={`absolute inset-0 bg-[var(--accent)] transition-transform duration-500 ease-out ${
+                className={`absolute inset-0 transition-transform duration-500 ease-out ${
                   active === i ? "translate-y-0" : "translate-y-full"
                 }`}
+                style={{ backgroundColor: "var(--accent)" }}
               />
               <div className="relative z-10">
                 <span
-                  className={`font-mono text-xs transition-colors duration-300 ${
-                    active === i ? "text-black/60" : "text-[var(--text-secondary)]"
-                  }`}
+                  className="font-mono text-xs transition-colors duration-300"
+                  style={{ color: active === i ? "var(--on-accent)" : "var(--text-secondary)", opacity: active === i ? 0.75 : 1 }}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3
-                  className={`font-display text-2xl md:text-3xl mt-4 transition-colors duration-300 ${
-                    active === i ? "text-black" : "text-white"
-                  }`}
+                  className="font-display text-2xl md:text-3xl mt-4 transition-colors duration-300"
+                  style={{ color: active === i ? "var(--on-accent)" : "var(--text-primary)" }}
                 >
                   {skill.name}
                 </h3>
                 <p
-                  className={`font-body text-sm mt-2 transition-colors duration-300 ${
-                    active === i ? "text-black/70" : "text-[var(--text-secondary)]"
-                  }`}
+                  className="font-body text-sm mt-2 transition-colors duration-300"
+                  style={{ color: active === i ? "var(--on-accent)" : "var(--text-secondary)", opacity: active === i ? 0.85 : 1 }}
                 >
                   {skill.note}
                 </p>

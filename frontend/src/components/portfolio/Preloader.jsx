@@ -30,12 +30,17 @@ export default function Preloader({ onDone }) {
   const [phase, setPhase] = useState("intro"); // intro -> exit
   const [visible, setVisible] = useState(true);
   const doneRef = useRef(false);
+  const onDoneRef = useRef(onDone);
+
+  useEffect(() => {
+    onDoneRef.current = onDone;
+  }, [onDone]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
       setVisible(false);
-      onDone?.();
+      onDoneRef.current?.();
       return;
     }
 
@@ -60,7 +65,7 @@ export default function Preloader({ onDone }) {
             setPhase("exit");
             document.body.style.overflow = "";
             // reveal the hero underneath while the shutter opens
-            timers.push(setTimeout(() => onDone?.(), 120));
+            timers.push(setTimeout(() => onDoneRef.current?.(), 120));
             timers.push(setTimeout(() => setVisible(false), 1250));
           }, 260)
         );
@@ -77,13 +82,16 @@ export default function Preloader({ onDone }) {
       cancelAnimationFrame(rafId);
       document.body.style.overflow = "";
     };
-  }, [onDone]);
+  }, []);
 
   if (!visible) return null;
   const exiting = phase === "exit";
 
   return (
-    <div className="fixed inset-0 z-[300] overflow-hidden" data-testid="preloader">
+    <div
+      className={`fixed inset-0 z-[300] overflow-hidden ${exiting ? "pointer-events-none" : ""}`}
+      data-testid="preloader"
+    >
       {/* ---------- shutter panels (the actual background that lifts away) ---------- */}
       <div className="absolute inset-0 flex">
         {Array.from({ length: PANELS }).map((_, i) => (

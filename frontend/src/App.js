@@ -1,13 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import { Toaster } from "sonner";
 import "@/App.css";
 
+import { ThemeProvider, useTheme } from "@/theme";
 import Preloader from "@/components/portfolio/Preloader";
 import PreloaderEditorial from "@/components/portfolio/PreloaderEditorial";
 import Cursor from "@/components/portfolio/Cursor";
 import Nav from "@/components/portfolio/Nav";
 import Hero from "@/components/portfolio/Hero";
+import HeroEditorial from "@/components/portfolio/HeroEditorial";
 import Manifesto from "@/components/portfolio/Manifesto";
 import Marquee from "@/components/portfolio/Marquee";
 import Skills from "@/components/portfolio/Skills";
@@ -16,18 +18,13 @@ import Experience from "@/components/portfolio/Experience";
 import Contact from "@/components/portfolio/Contact";
 import Footer from "@/components/portfolio/Footer";
 
-function App() {
+function Site() {
+  const { theme } = useTheme();
   const [loaded, setLoaded] = useState(false);
-
-  // Loading page variant: default = dark neon ("A"), ?theme=b = light editorial ("B")
-  const variant = useMemo(() => {
-    try {
-      const t = new URLSearchParams(window.location.search).get("theme");
-      return t ? t.toLowerCase() : "a";
-    } catch {
-      return "a";
-    }
-  }, []);
+  const editorial = theme === "editorial";
+  // the loading page belongs to the theme the visitor ARRIVED with; toggling
+  // themes later must never replay it
+  const [bootTheme] = useState(theme);
 
   useEffect(() => {
     if (!loaded) return;
@@ -56,8 +53,12 @@ function App() {
   }, [loaded]);
 
   return (
-    <div className="App bg-[var(--bg)] text-white min-h-screen selection:bg-[var(--accent)]" data-testid="portfolio-app">
-      {variant === "b" ? (
+    <div
+      className="App min-h-screen"
+      style={{ backgroundColor: "var(--bg)", color: "var(--text-primary)" }}
+      data-testid="portfolio-app"
+    >
+      {bootTheme === "editorial" ? (
         <PreloaderEditorial onDone={() => setLoaded(true)} />
       ) : (
         <Preloader onDone={() => setLoaded(true)} />
@@ -68,7 +69,7 @@ function App() {
         <>
           <Nav />
           <main>
-            <Hero />
+            {editorial ? <HeroEditorial /> : <Hero />}
             <Manifesto />
             <Marquee />
             <Skills />
@@ -80,15 +81,16 @@ function App() {
         </>
       )}
       <Toaster
-        theme="dark"
+        theme={editorial ? "light" : "dark"}
         position="bottom-right"
         toastOptions={{
           style: {
-            background: "#0f0f11",
-            border: "1px solid rgba(255,255,255,0.1)",
-            color: "#fff",
+            background: "var(--surface)",
+            border: "1px solid var(--border-strong)",
+            color: "var(--text-primary)",
             fontFamily: "JetBrains Mono, monospace",
             fontSize: "12px",
+            borderRadius: 0,
           },
         }}
       />
@@ -96,4 +98,10 @@ function App() {
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <ThemeProvider>
+      <Site />
+    </ThemeProvider>
+  );
+}

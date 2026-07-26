@@ -65,12 +65,17 @@ export default function PreloaderEditorial({ onDone }) {
   const [phase, setPhase] = useState("intro");
   const [visible, setVisible] = useState(true);
   const doneRef = useRef(false);
+  const onDoneRef = useRef(onDone);
+
+  useEffect(() => {
+    onDoneRef.current = onDone;
+  }, [onDone]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
       setVisible(false);
-      onDone?.();
+      onDoneRef.current?.();
       return;
     }
 
@@ -98,7 +103,7 @@ export default function PreloaderEditorial({ onDone }) {
           setTimeout(() => {
             setPhase("exit");
             document.body.style.overflow = "";
-            timers.push(setTimeout(() => onDone?.(), 150));
+            timers.push(setTimeout(() => onDoneRef.current?.(), 150));
             timers.push(setTimeout(() => setVisible(false), 1350));
           }, 280)
         );
@@ -115,13 +120,16 @@ export default function PreloaderEditorial({ onDone }) {
       cancelAnimationFrame(rafId);
       document.body.style.overflow = "";
     };
-  }, [onDone]);
+  }, []);
 
   if (!visible) return null;
   const exiting = phase === "exit";
 
   return (
-    <div className="fixed inset-0 z-[300] overflow-hidden" data-testid="preloader">
+    <div
+      className={`fixed inset-0 z-[300] overflow-hidden ${exiting ? "pointer-events-none" : ""}`}
+      data-testid="preloader"
+    >
       {/* ---------- paper: two halves that split apart on exit ---------- */}
       <motion.div
         className="absolute inset-x-0 top-0 h-1/2"
@@ -192,7 +200,7 @@ export default function PreloaderEditorial({ onDone }) {
           {/* ---------- headline ---------- */}
           <div className="pt-6 md:pt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <h1
-              className="font-display font-black uppercase leading-[0.82] tracking-tighter"
+              className="font-grotesk font-black uppercase leading-[0.82] tracking-tighter"
               data-testid="preloader-name"
             >
               <span className="block text-[15vw] md:text-[9.5vw] lg:text-[8vw]">
@@ -212,7 +220,7 @@ export default function PreloaderEditorial({ onDone }) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.85, ease: EASE }}
-              className="max-w-xs font-body text-[13px] md:text-sm leading-relaxed"
+              className="max-w-xs font-serif italic text-[14px] md:text-[15px] leading-relaxed"
               style={{ color: "rgba(17,17,17,0.66)" }}
             >
               Backend, data lakes &amp; interface craft. Filed from Sydney —
