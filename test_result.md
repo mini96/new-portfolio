@@ -101,3 +101,47 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+user_problem_statement: "Add more effects and make the first pop-up (preloader) with the name more visually stunning. Also, scrolling does nothing to the 3D asset behind the name in the hero."
+
+frontend:
+  - task: "Preloader visual upgrade (name centerpiece, elegant blur-in letters, ~2.5s)"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/components/portfolio/Preloader.jsx, frontend/src/index.css"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "main"
+        -comment: "Rewrote preloader: giant name (MENELIK + outlined GEDION ASFAW) with letter-by-letter blur-in reveal, drifting grid, aurora glows, scanline sweep, shimmer over name, corner brackets, glowing counter 000-100 with progress bar + dot, staged status text, and 5-panel shutter exit with content blur/scale-out. Verified via screenshots at 0.9s / 1.75s / after exit."
+
+  - task: "Hero 3D scene scroll reactivity + mouse parallax fix"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/three/HeroScene.jsx, frontend/src/components/portfolio/Hero.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "main"
+        -comment: "Added window-scroll progress (0-1 across hero viewport) driving: node rise/tilt/scale + faster rotation, cyan->violet colour shift, glowing core growth, two orbit rings unfolding, particle cloud dispersion + fade, camera dolly/lookAt. Pointer parallax moved to global pointermove listener (was blocked by overlaying text). Hero title/meta get scroll parallax + fade, 3D layer scales/fades. Verified visually at scrollY 0 / 250 / 750."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 0
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Preloader visual upgrade"
+    - "Hero 3D scene scroll reactivity"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    -agent: "main"
+    -message: "Frontend-only app (no backend). Implemented preloader visual overhaul and scroll-reactive hero 3D scene. Awaiting user approval before running automated frontend tests."

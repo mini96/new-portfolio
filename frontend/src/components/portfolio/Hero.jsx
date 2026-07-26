@@ -1,5 +1,5 @@
-import { lazy, Suspense } from "react";
-import { motion } from "framer-motion";
+import { lazy, Suspense, useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { PROFILE } from "../../data";
 
@@ -22,14 +22,24 @@ const Line = ({ children, i }) => (
 );
 
 export default function Hero() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+
+  // scroll-driven parallax so the 3D layer and the name feel connected
+  const sceneScale = useTransform(scrollYProgress, [0, 1], [1, 1.18]);
+  const sceneOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.15]);
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const metaY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+
   return (
-    <section id="hero" className="relative min-h-screen w-full overflow-hidden" data-testid="hero-section">
+    <section id="hero" ref={ref} className="relative min-h-screen w-full overflow-hidden" data-testid="hero-section">
       {/* 3D layer */}
-      <div className="absolute inset-0 z-0">
+      <motion.div className="absolute inset-0 z-0" style={{ scale: sceneScale, opacity: sceneOpacity }}>
         <Suspense fallback={<div className="absolute inset-0 bg-[var(--bg)]" />}>
           <HeroScene />
         </Suspense>
-      </div>
+      </motion.div>
 
       {/* radial vignette to keep text legible */}
       <div className="absolute inset-0 z-[1] pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_30%,#050505_85%)]" />
@@ -39,6 +49,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
+          style={{ y: metaY }}
           className="mb-8 flex items-center gap-4"
         >
           <span className="h-px w-12 bg-[var(--accent)]" />
@@ -47,15 +58,18 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        <h1 className="font-display font-black uppercase leading-[0.85] tracking-tighter text-white text-[15vw] md:text-[11vw] lg:text-[9.5vw]">
+        <motion.h1
+          style={{ y: titleY, opacity: titleOpacity }}
+          className="font-display font-black uppercase leading-[0.85] tracking-tighter text-white text-[15vw] md:text-[11vw] lg:text-[9.5vw]"
+        >
           <Line i={0}>Menelik</Line>
           <Line i={1}>
             <span className="text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.55)]">Gedion</span>
           </Line>
           <Line i={2}>Asfaw<span className="text-[var(--accent)]">.</span></Line>
-        </h1>
+        </motion.h1>
 
-        <div className="mt-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+        <motion.div style={{ y: metaY }} className="mt-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -78,7 +92,7 @@ export default function Hero() {
               </span>
             ))}
           </motion.div>
-        </div>
+        </motion.div>
       </div>
 
       <motion.div

@@ -76,6 +76,41 @@ body {
     animation: marquee-drift 40s linear infinite;
 }
 
+/* ---------- Preloader effects ---------- */
+.pl-grid {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    animation: pl-grid-drift 10s linear infinite;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 5%, transparent 68%);
+    mask-image: radial-gradient(ellipse at center, #000 5%, transparent 68%);
+}
+@keyframes pl-grid-drift {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 64px 64px;
+    }
+}
+.pl-shine {
+    background: linear-gradient(
+        100deg,
+        transparent 42%,
+        rgba(0, 240, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0.18) 53%,
+        transparent 62%
+    );
+    mix-blend-mode: screen;
+}
+.pl-name-glow {
+    text-shadow: 0 0 42px rgba(0, 240, 255, 0.22), 0 0 140px rgba(0, 240, 255, 0.12);
+}
+.pl-count-glow {
+    text-shadow: 0 0 32px rgba(0, 240, 255, 0.35);
+}
+
 /* Reveal helpers */
 .line-mask {
     overflow: hidden;
