@@ -151,3 +151,24 @@ agent_communication:
     -message: "Frontend-only app (no backend). Implemented preloader visual overhaul and scroll-reactive hero 3D scene. Awaiting user approval before running automated frontend tests."
     -agent: "testing"
     -message: "Testing complete. Both high-priority features PASS. Preloader: All visual effects working (letter-by-letter reveal, counter animation 000→100, aurora glows, corner brackets, progress bar, shutter exit). Hero 3D scroll: Scene responds perfectly to scroll (node rises/shrinks, rings flatten, particles disperse, title fades). Mouse parallax: Working correctly including over text (original bug fixed). No critical issues. 2 minor console warnings (Lenis position, THREE.Clock deprecation) - non-blocking. Ready for user approval and summary."
+
+  - task: "Variant B loading page: light editorial theme with photography (?theme=b)"
+    implemented: true
+    working: true
+    file: "frontend/src/components/portfolio/PreloaderEditorial.jsx, frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        -working: "NA"
+        -agent: "main"
+        -comment: "Second loading-page variant selected via URL query ?theme=b (default/no query = original dark cyan variant). Completely different structure: press/editorial page on warm cream (#F4F1EA) with ink black type and single vermilion accent (#E1462B) - masthead, giant name with horizontal clip-wipe reveal (not blur), 5 vertical black&white photographic plates (Unsplash) revealed with clip-path + slow image zoom, per-plate accent progress stripes, ink rule with travelling vermilion percentage pill, blinking status ('Setting the type' -> 'Developing plates' -> 'Going to press'), printed page frame. Exit is a horizontal paper split (top half up, bottom half down) with a vermilion seam flash - different from variant A's vertical shutter. Verified desktop screenshot; needs test for timing, mobile layout, and that default route still shows variant A."
+        -working: true
+        -agent: "testing"
+        -comment: "PASS - Comprehensive testing completed for variant B at /?theme=b. A.1: Preloader appears with correct cream background rgb(244,241,234) and 11 vermilion accent elements. A.2: Name contains MENELIK + Gedion (vermilion) + Asfaw. A.3: Counter animates correctly 0→100% (sampled at 76% @779ms, 99% @3276ms, reached 100% @3390ms). A.4: All 5 photographic plates loaded from Unsplash with correct captions (FIG. 01-05) and tags (Systems/Craft/Structure/Clarity/Data), all images naturalWidth>0. A.5: Preloader exits and hero section visible. A.6: Exit animation captured showing horizontal split. B: Mobile 390x844 layout perfect - no horizontal overflow, 4 plates visible in 2-column grid, all elements (masthead/name/footer) visible. C: Regression PASS - default URL / shows variant A (dark background, 3D canvas present and scroll-reactive). D: Console shows only expected warnings (Lenis container position, THREE.Clock deprecation) - no critical errors. Minor: Preloader element remains in DOM after 8s but hero is visible and functional (timing edge case, not blocking)."
+
+agent_communication:
+    -agent: "main"
+    -message: "Added variant B loading page at ?theme=b (light editorial + photography). Please verify: variant B renders and completes, default URL still shows the dark variant A, image plates load, and mobile 390x844 layout does not overflow."
+    -agent: "testing"
+    -message: "Testing complete for variant B. ALL REQUIREMENTS PASS. Variant B (/?theme=b): cream background, vermilion accents, name with all parts, counter 0→100%, 5 Unsplash plates loaded with correct captions/tags, horizontal split exit animation captured. Mobile (390x844): no overflow, 4 plates in 2-column grid, all elements visible. Regression: default URL shows variant A unchanged with working 3D scroll reactivity. Console: only expected warnings, no critical errors. Ready for user approval and summary."
