@@ -450,6 +450,9 @@ footer a {
   .copy > .counter {
     margin-top: 0.9em;
   }
+  #about {
+    padding-top: 0;
+  }
   .lists {
     margin-inline: 0;
     padding: 14vh var(--gutter) 20vh;

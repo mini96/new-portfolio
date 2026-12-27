@@ -7,36 +7,36 @@ export const PROFILE = {
   nickname: "Mini",
   jobTitle: "Software Engineer",
   location: "Sydney, Australia",
-  headline: "Menelik Asfaw moves data where it needs to be.",
-  intro: "Software engineer in Sydney, working across backend APIs, data lakes and, lately, UX design.",
-  hint: "This page is built from 4,096 blocks. Follow the orange one.",
+  headline: "Hi, I’m Menelik. I move data where it needs to be.",
+  intro: "I’m a software engineer in Sydney. I build backend APIs and data lakes, and lately I’ve fallen for UX design too.",
+  hint: "I built this page from 4,096 blocks. Keep an eye on the orange one.",
   description:
-    "Menelik Asfaw is a software engineer in Sydney working across backend APIs, data lakes, Zoho automation and UX design.",
+    "Hi, I’m Menelik, a software engineer in Sydney. I build backend APIs, data lakes and Zoho automations, and I care about the people who use them.",
 };
 
 // `counter` labels the live number under a project. It counts blocks in the 3D scene.
 export const PROJECTS = [
   {
     id: "lead-allocation",
-    title: "Every lead finds its owner",
+    title: "Every lead deserves a good home",
     description:
-      "A mid-sized enterprise needed new leads to reach the right person automatically. I built them a custom allocation system in Deluge that routes every new lead to its owner.",
+      "No lead likes to be left waiting. I built a mid-sized enterprise its own allocation system in Deluge, which introduces every new lead to the right person automatically.",
     meta: ["Custom lead allocation", "Deluge, Zoho CRM", "2021"],
     counter: "blocks routed",
   },
   {
     id: "hubspot-zoho",
-    title: "HubSpot to Zoho, nothing left behind",
+    title: "Moving house without losing a box",
     description:
-      "A client wanted all of their data and automation out of HubSpot and into Zoho CRM. It moved across cleanly, with zero downtime and full parity.",
+      "A client needed all of their data and automation moved from HubSpot to Zoho CRM. I carried everything across with zero downtime and full parity. Not even a teaspoon went missing.",
     meta: ["CRM migration", "HubSpot, Zoho CRM", "2021"],
     counter: "blocks migrated",
   },
   {
     id: "zoho-powerbi",
-    title: "Zoho CRM, live in Power BI",
+    title: "I got two strangers talking",
     description:
-      "Power BI has no native Zoho CRM integration. I bridged Zoho’s database into a local Power BI environment, so decisions get made on live dashboards.",
+      "Power BI and Zoho CRM don’t naturally speak to each other. I bridged Zoho’s database into a local Power BI environment, and now the dashboards run on live data.",
     meta: ["Reporting bridge", "Power BI, SQL, Zoho CRM", "2021"],
   },
 ];
@@ -46,8 +46,8 @@ export const PROJECTS_LINK = "https://www.linkedin.com/in/menelik-asfaw-22638814
 export const ABOUT = {
   motto: "In God we trust. All others must bring data.",
   text: [
-    "I’m Menelik, or Mini for short. I’ve worked across AWS, backend architecture and data, and that variety is my strength.",
-    "I connect systems, move data where it needs to be, and shape the experience around it.",
+    "I’m Menelik, or Mini for short, which makes 4,096 mini blocks feel about right.",
+    "I’ve worked across AWS, backend architecture and data, and that variety is my strength. I like connecting systems, but what I really enjoy is making someone’s working day a little easier.",
   ],
   skills: [
     "JavaScript",
@@ -74,27 +74,27 @@ export const EXPERIENCE = [
     company: "Governance Institute of Australia",
     period: "Aug 2022 to Apr 2023",
     description:
-      "Worked with stakeholders to line technology up with business objectives, spotting opportunities and delivering the solutions.",
+      "I sat between the people with the problems and the technology that could solve them, and made sure they understood each other. Then I helped deliver the fix.",
   },
   {
     role: "Software Engineer",
     company: "Droniq GmbH",
     period: "Apr 2024 to Sep 2024",
     description:
-      "Backend integration and feasibility testing for data transfer between native apps and Droniq’s systems, streamlining drone operations.",
+      "I worked on backend integration and tested how data could travel between native apps and Droniq’s systems, to keep drone operations running smoothly. Yes, it’s as fun to say as it sounds.",
   },
   {
     role: "Information Technology Officer",
     company: "Lumicare",
     period: "Feb 2026 to now",
     description:
-      "Leading the development of Lumicare’s IT systems, with a focus on Zoho automation, workflow design and operational efficiency.",
+      "I lead the development of Lumicare’s IT systems. Most days that means Zoho automation and better workflows, so the team can spend less time on admin.",
   },
 ];
 
 export const CONTACT = {
   title: "This one’s yours.",
-  text: "Put something on it. I’m somewhat introverted, but I always reply. Coding, work, movies or even anime, I’m up for it.",
+  text: "You followed the orange block all the way here, so it’s only fair you get to write on it. I’m a bit of an introvert, but I always reply. Work, code, movies or anime, I’m up for it.",
 };
 
 export const LINKEDIN = "https://www.linkedin.com/in/menelik-asfaw-226388140/";
