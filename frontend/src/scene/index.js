@@ -171,7 +171,7 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
   function framing(state) {
     if (state.wide && roomy && height < 520) return { x: 0.1, y: -0.86, w: 1.05 };
     if (state.wide) return roomy ? { x: 0.1, y: -0.7, w: 1.42 } : { x: 0, y: -0.78, w: 2.6 };
-    return roomy ? { x: 0.4, y: -0.05, w: 0.58, h: 0.76 } : { x: 0, y: 0.42, w: 0.94, h: 0.42 };
+    return roomy ? { x: 0.4, y: -0.05, w: 0.58, h: 0.76 } : { x: 0, y: 0.4, w: 0.94, h: 0.36 };
   }
 
   function cameraFor(state) {
