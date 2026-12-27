@@ -101,8 +101,8 @@ export const EXPERIENCE = [
 ];
 
 export const CONTACT = {
-  title: "This one’s yours.",
-  text: "The orange block brought you all the way here, so it’s only fair you get to write on it. I’m a bit of an introvert, but I always reply. Work, code, movies or anime, I’m up for it.",
+  title: "Let’s talk.",
+  text: "Have a project in mind, or just want to say hello? Send me a message and I’ll get back to you.",
 };
 
 export const LINKEDIN = "https://www.linkedin.com/in/menelik-asfaw-226388140/";

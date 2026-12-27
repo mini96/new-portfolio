@@ -340,9 +340,11 @@ footer {
   line-height: 0.93;
   letter-spacing: -0.045em;
 }
-.contact p {
-  margin-top: 1.4em;
-  max-width: 27em;
+.contact h2 + p {
+  margin-top: 1.1em;
+  max-width: 22em;
+  font-size: 1.375rem;
+  line-height: 1.45;
 }
 .address {
   overflow-wrap: anywhere;
