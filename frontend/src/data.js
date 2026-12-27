@@ -9,20 +9,19 @@ export const PROFILE = {
   location: "Sydney, Australia",
   headline: "Hi, I’m Menelik. I move data where it needs to be.",
   intro: "I’m a software engineer in Sydney. I build backend APIs and data lakes, and lately I’ve fallen for UX design too.",
-  hint: "I built this page from 4,096 blocks. Keep an eye on the orange one.",
   description:
     "Hi, I’m Menelik, a software engineer in Sydney. I build backend APIs, data lakes and Zoho automations, and I care about the people who use them.",
 };
 
-// `counter` labels the live number under a project. It counts blocks in the 3D scene.
+// `counter` is the result shown under a project. It counts up to `total` as the 3D scene plays.
 export const PROJECTS = [
   {
     id: "lumicare-inventory",
-    title: "Five companies walk into a stockroom",
+    title: "Bringing a stockroom back to life",
     description:
-      "Lumicare’s inventory covers five separate legal entities, and stock has never been great at paperwork. I set the whole thing up, so every item knows exactly which company it belongs to.",
-    meta: ["Inventory setup, five legal entities", "Lumicare", "2026"],
-    counter: "blocks sorted",
+      "When I picked this project up, it was going nowhere. Now Lumicare has its first inventory processes, running in Zoho Inventory across five legal entities, plus custom syncs I built from Zoho CRM to Zoho Books.",
+    meta: ["Project rescue and inventory setup", "Zoho Inventory, CRM and Books", "Lumicare, 2026"],
+    counter: { total: 20000, label: "records synced" },
   },
   {
     id: "lead-allocation",
@@ -30,7 +29,7 @@ export const PROJECTS = [
     description:
       "No lead likes to be left waiting. I built a mid-sized enterprise its own allocation system in Deluge, which introduces every new lead to the right person automatically.",
     meta: ["Custom lead allocation", "Deluge, Zoho CRM", "2021"],
-    counter: "blocks routed",
+    counter: { total: 8000, label: "leads assigned, and counting" },
   },
   {
     id: "hubspot-zoho",
@@ -38,7 +37,7 @@ export const PROJECTS = [
     description:
       "A client needed all of their data and automation moved from HubSpot to Zoho CRM. I carried everything across with zero downtime and full parity. Not even a teaspoon went missing.",
     meta: ["CRM migration", "HubSpot, Zoho CRM", "2021"],
-    counter: "blocks migrated",
+    counter: { total: 148000, label: "records migrated" },
   },
   {
     id: "zoho-powerbi",
@@ -46,6 +45,7 @@ export const PROJECTS = [
     description:
       "Power BI and Zoho CRM don’t naturally speak to each other. I bridged Zoho’s database into a local Power BI environment, and now the dashboards run on live data.",
     meta: ["Reporting bridge", "Power BI, SQL, Zoho CRM", "2021"],
+    counter: { total: 1100000, label: "records synced" },
   },
 ];
 
@@ -54,7 +54,7 @@ export const PROJECTS_LINK = "https://www.linkedin.com/in/menelik-asfaw-22638814
 export const ABOUT = {
   motto: "In God we trust. All others must bring data.",
   text: [
-    "I’m Menelik, or Mini for short, which makes 4,096 mini blocks feel about right.",
+    "I’m Menelik, or Mini for short, which explains all the tiny blocks.",
     "I’ve worked across AWS, backend architecture and data, and that variety is my strength. I like connecting systems, but what I really enjoy is making someone’s working day a little easier.",
   ],
   skills: [
@@ -102,7 +102,7 @@ export const EXPERIENCE = [
 
 export const CONTACT = {
   title: "This one’s yours.",
-  text: "You followed the orange block all the way here, so it’s only fair you get to write on it. I’m a bit of an introvert, but I always reply. Work, code, movies or anime, I’m up for it.",
+  text: "The orange block brought you all the way here, so it’s only fair you get to write on it. I’m a bit of an introvert, but I always reply. Work, code, movies or anime, I’m up for it.",
 };
 
 export const LINKEDIN = "https://www.linkedin.com/in/menelik-asfaw-226388140/";

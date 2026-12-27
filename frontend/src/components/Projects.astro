@@ -20,6 +20,7 @@ const SCENES = [
           class:list={["pinned", { short: !plays }]}
           data-scene={start}
           data-scene-end={plays ? end : undefined}
+          data-lead={plays ? undefined : -0.4}
           aria-labelledby={project.id}
         >
           <div class="held">
@@ -32,8 +33,12 @@ const SCENES = [
                 ))}
               </ul>
               {project.counter && (
-                <p class="counter" aria-hidden="true">
-                  <b data-counter={start}>0</b> of 4,096 {project.counter}
+                <p class="counter">
+                  <span class="sr-only">{project.counter.total.toLocaleString("en-AU")}</span>
+                  <b aria-hidden="true" data-counter={plays ? start : start - 1} data-total={project.counter.total}>
+                    {project.counter.total.toLocaleString("en-AU")}
+                  </b>
+                  {project.counter.label}
                 </p>
               )}
               {i === PROJECTS.length - 1 && (

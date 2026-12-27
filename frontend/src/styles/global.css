@@ -178,21 +178,6 @@ html:not(.has-scene) .nav {
 .intro p {
   max-width: 25em;
 }
-.intro .hint {
-  max-width: 32em;
-}
-.hint {
-  display: flex;
-  align-items: baseline;
-  gap: 0.7em;
-}
-.hint i {
-  flex: none;
-  width: 0.72em;
-  height: 0.72em;
-  border-radius: 2px;
-  background: var(--orange);
-}
 
 /* ---------- sections beside the scene ---------- */
 .copy {
@@ -232,8 +217,13 @@ html:not(.has-scene) .nav {
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
-html:not(.has-scene) .counter {
-  display: none;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .link {
   display: inline-block;
@@ -470,6 +460,20 @@ footer a {
     grid-template-columns: 1fr;
     align-items: start;
     padding-top: 110px;
+  }
+}
+
+/* short phones */
+@media (max-height: 740px) and (max-width: 639px) and (orientation: portrait) {
+  body {
+    font-size: 1rem;
+  }
+  h2,
+  .counter b {
+    font-size: 1.9rem;
+  }
+  .pinned .meta {
+    display: none;
   }
 }
 

@@ -7,6 +7,7 @@ import { blockFragment, blockVertex, floorFragment, floorVertex, shadowFragment,
 const LENS = Math.tan((14 * Math.PI) / 180);
 const SUN = normalize([-0.6, 0.76, 0.3]);
 const NONE = [0, 0, 0, 0];
+const DEFAULT_STAGGER = 1.4;
 
 const linear = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
 
@@ -274,7 +275,7 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
     const shared = {
       uTime: clock,
       uMove: move,
-      uStagger: A.stagger ?? 1.4,
+      uStagger: A.stagger ?? DEFAULT_STAGGER,
       uStateA: [A.wave, A.mess, sway(A), A.orange],
       uStateB: [B.wave, B.mess, sway(B), B.orange],
       uPinch: A.pinch ?? NONE,
@@ -429,8 +430,8 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
   begin();
 }
 
-/** How many blocks have landed while the timeline runs from `segment` to `segment + 1`. */
+/** The share of blocks, 0 to 1, that have landed while the timeline runs from `segment` to `segment + 1`. */
 export function landed(t, segment) {
-  const stagger = STATES[segment].stagger;
-  return Math.round(clamp((clamp(t - segment) * (1 + stagger) - 1) / stagger) * COUNT);
+  const stagger = STATES[segment].stagger ?? DEFAULT_STAGGER;
+  return clamp((clamp(t - segment) * (1 + stagger) - 1) / stagger);
 }

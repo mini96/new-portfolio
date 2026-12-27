@@ -9,7 +9,7 @@ function onFrame(t) {
   root.classList.toggle("is-rising", t > LAST + 0.05);
   root.classList.toggle("is-filled", t > FILLED - 0.06);
   for (const el of counters) {
-    const n = landed(t, Number(el.dataset.counter));
+    const n = Math.round(landed(t, Number(el.dataset.counter)) * el.dataset.total);
     if (shown.get(el) === n) continue;
     shown.set(el, n);
     el.textContent = n.toLocaleString("en-AU");
