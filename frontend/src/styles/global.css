@@ -1,0 +1,522 @@
+@font-face {
+  font-family: "Funnel Display";
+  src: url("@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Funnel Sans";
+  src: url("@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --blue: #1a36e0; /* the page, and the floor of the 3D scene */
+  --block: #dfe5ff; /* 4,095 of the blocks */
+  --orange: #ff5a1f; /* the other one */
+  --ink: #0a0f33;
+  --white: #ffffff;
+  --soft: #dfe4ff;
+  --gutter: clamp(20px, 4.4vw, 84px);
+  --display: "Funnel Display", "Trebuchet MS", system-ui, sans-serif;
+  --text: "Funnel Sans", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--blue);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color: var(--white);
+  font: 400 1.125rem/1.55 var(--text);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.6rem, min(7.3vw, 12.6vh), 8.4rem);
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+}
+h2 {
+  font-size: clamp(2.3rem, 4.5vw, 5rem);
+}
+h3 {
+  font: 600 1.125rem/1.3 var(--text);
+}
+p {
+  text-wrap: pretty;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+::selection {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+/* ---------- scene ---------- */
+#scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.has-scene #scene {
+  opacity: 1;
+}
+
+/* ---------- navigation ---------- */
+.skip {
+  position: fixed;
+  z-index: 3;
+  top: 8px;
+  left: 8px;
+  padding: 12px 18px;
+  background: var(--white);
+  color: var(--ink);
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+.nav {
+  position: fixed;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px var(--gutter);
+  font-size: 1rem;
+  transition: color 0.25s;
+}
+.nav::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -28px;
+  background: linear-gradient(var(--blue) 62%, transparent);
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.is-rising .nav::before {
+  opacity: 0;
+}
+.nav a {
+  display: inline-block;
+  padding: 11px 0;
+  text-decoration: underline transparent 1px;
+  transition: text-decoration-color 0.2s;
+}
+.nav a:hover {
+  text-decoration-color: currentColor;
+}
+.nav nav {
+  display: flex;
+  gap: clamp(18px, 2.4vw, 40px);
+}
+/* The menu only follows along when the scene is there to sit behind it. */
+html:not(.has-scene) .nav {
+  position: absolute;
+}
+.name {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.is-filled .nav {
+  color: var(--ink);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  min-height: 100svh;
+  padding: clamp(96px, 13vh, 150px) var(--gutter) 40px;
+}
+.hero h1 {
+  max-width: 11.6em;
+}
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(28px, 5vw, 88px);
+  margin-top: clamp(22px, 3.2vh, 40px);
+}
+.intro p {
+  max-width: 25em;
+}
+.intro .hint {
+  max-width: 32em;
+}
+.hint {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7em;
+}
+.hint i {
+  flex: none;
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 2px;
+  background: var(--orange);
+}
+
+/* ---------- sections beside the scene ---------- */
+.copy {
+  width: min(34rem, 38vw);
+  margin-left: var(--gutter);
+}
+.copy > p {
+  margin-top: 1.4em;
+  max-width: 29em;
+}
+.pinned {
+  height: 330vh;
+}
+.pinned.short {
+  height: 175vh;
+}
+.held {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  align-items: center;
+}
+.meta {
+  margin-top: 1.6em;
+  color: var(--soft);
+  font-size: 1rem;
+}
+.copy > .counter {
+  margin-top: 1.6em;
+  font-size: 1rem;
+}
+.counter b {
+  display: block;
+  font: 500 clamp(2.3rem, 4.5vw, 5rem) / 1 var(--display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+html:not(.has-scene) .counter {
+  display: none;
+}
+.link {
+  display: inline-block;
+  margin-top: 1.2em;
+  padding: 10px 0;
+  font-weight: 600;
+}
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.flow {
+  padding-block: 12vh;
+}
+.screen {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.lists {
+  padding-block: 12vh 24vh;
+}
+.copy > .skills {
+  margin: 0.5em 0 2.2em;
+  font: 500 clamp(1.5rem, 2.1vw, 2.2rem) / 1.25 var(--display);
+  letter-spacing: -0.02em;
+}
+.credentials li {
+  margin-top: 0.9em;
+}
+.credentials span {
+  display: block;
+  color: var(--soft);
+}
+.credentials strong {
+  font-weight: 500;
+}
+
+.job {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.job > .period {
+  margin: 0 0 0.9em;
+}
+.job > .company {
+  margin-top: 0.7em;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+/* Words fade as they leave, so they never run over the scene or the menu. */
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  .hero,
+  .pinned,
+  .screen,
+  .job {
+    view-timeline: --leaving;
+  }
+  .hero > *,
+  .held > .copy,
+  .screen > *,
+  .job > * {
+    animation-name: leave;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-range: exit 5% exit 45%;
+  }
+  /* On its own because the minifier folds it into a shorthand Chrome rejects. */
+  :is(.hero, .screen, .job) > *,
+  .held > .copy {
+    animation-timeline: --leaving;
+  }
+  .pinned .copy {
+    animation-range: exit 5% exit 30%;
+  }
+}
+
+/* ---------- contact: inside the orange block ---------- */
+#contact {
+  color: var(--ink);
+  background: var(--orange);
+}
+.has-scene #contact {
+  background: none;
+  /* Room for the block to come forward before there is anything to read. */
+  margin-top: 90vh;
+}
+.contact,
+footer {
+  transition: opacity 0.35s;
+}
+.has-scene:not(.is-filled) :is(.contact, footer) {
+  opacity: 0;
+}
+.contact {
+  min-height: calc(100svh - 90px);
+  padding: 120px var(--gutter) 60px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px clamp(40px, 8vw, 140px);
+  align-items: center;
+}
+.contact h2 {
+  font-size: clamp(3rem, 7.3vw, 8.4rem);
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+}
+.contact p {
+  margin-top: 1.4em;
+  max-width: 27em;
+}
+.address {
+  overflow-wrap: anywhere;
+}
+form {
+  display: grid;
+}
+label {
+  font-weight: 600;
+}
+input,
+textarea {
+  width: 100%;
+  margin-bottom: 26px;
+  padding: 8px 0 12px;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 1.4rem/1.35 var(--display);
+  resize: vertical;
+}
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 3px 0 var(--ink);
+}
+button {
+  justify-self: start;
+  padding: 18px 34px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--white);
+  font: 600 1.125rem/1 var(--text);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button:hover {
+  background: var(--blue);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+#contact-status {
+  min-height: 3.2em;
+  margin-top: 16px;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 40px;
+  padding: 18px var(--gutter) 28px;
+  font-size: 1rem;
+}
+footer p {
+  padding: 8px 0;
+}
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+footer a {
+  display: inline-block;
+  padding: 8px 0;
+}
+
+/* ---------- small screens: scene above, words below ---------- */
+@media (max-width: 639px), (orientation: portrait) {
+  .nav .wide-only {
+    display: none;
+  }
+  .copy {
+    width: auto;
+    margin-inline: var(--gutter);
+  }
+  .copy > p {
+    margin-top: 0.9em;
+  }
+  .held {
+    align-items: end;
+    padding-bottom: max(28px, 5svh);
+  }
+  .meta li {
+    display: inline;
+  }
+  .meta li:not(:last-child)::after {
+    content: ", ";
+  }
+  .meta,
+  .copy > .counter {
+    margin-top: 0.9em;
+  }
+  .lists {
+    margin-inline: 0;
+    padding: 14vh var(--gutter) 20vh;
+    background: var(--blue);
+  }
+  .screen,
+  .job {
+    justify-content: flex-end;
+    padding-bottom: max(28px, 5svh);
+  }
+  :is(.hero, .screen, .job) > * {
+    animation-range: exit 3% exit 28%;
+  }
+  .contact {
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding-top: 110px;
+  }
+}
+
+/* phones on their side */
+@media (max-height: 520px) and (orientation: landscape) {
+  body {
+    font-size: 1rem;
+  }
+  .nav {
+    padding-block: 4px;
+  }
+  .nav::before {
+    bottom: -12px;
+  }
+  .hero {
+    padding-top: 70px;
+  }
+  .held {
+    padding-top: 48px;
+  }
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+  .intro {
+    gap: 4px 28px;
+    margin-top: 12px;
+  }
+  h2,
+  .counter b {
+    font-size: 1.8rem;
+  }
+  .copy {
+    width: 38vw;
+  }
+  .copy > p,
+  .copy > .counter {
+    margin-top: 0.7em;
+  }
+  .pinned .meta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
