@@ -17,11 +17,15 @@ Set these in Vercel under Project Settings, Environment Variables, then redeploy
 
 | Name | What it does |
 | --- | --- |
-| `PUBLIC_CONTACT_EMAIL` | The address shown in the contact section, and where the form sends people if the backend can't be reached. |
-| `REACT_APP_BACKEND_URL` or `PUBLIC_BACKEND_URL` | Base URL of the API in `../backend`. The form posts to `/api/contact` there. |
+| `PUBLIC_CONTACT_EMAIL` | The address shown in the contact section, and where messages are delivered. |
+| `RESEND_API_KEY` | Lets `api/contact.js` send email through [Resend](https://resend.com). Keep it secret. |
+| `CONTACT_FROM` | Optional sender, such as `Portfolio <hello@your-domain>`, once a domain is verified in Resend. |
 
-With only the email set, the form opens the visitor's email app with the message filled in.
-With neither set, the form is replaced by a link to LinkedIn.
+Without `CONTACT_FROM`, messages come from Resend's shared address, which only delivers to the
+email the Resend account was opened with. That must match `PUBLIC_CONTACT_EMAIL`.
+
+Without `PUBLIC_CONTACT_EMAIL`, the form is replaced by a link to LinkedIn. `yarn start` serves
+the page only, so use `vercel dev` to run the form locally.
 
 ## How the scene works
 
