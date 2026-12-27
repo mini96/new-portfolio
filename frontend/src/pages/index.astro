@@ -1,0 +1,76 @@
+---
+import displayFont from "@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2?url";
+import textFont from "@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2?url";
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+import Experience from "../components/Experience.astro";
+import Projects from "../components/Projects.astro";
+import { PROFILE, SOCIALS } from "../data.js";
+import "../styles/global.css";
+
+const title = `${PROFILE.name}, software engineer in Sydney`;
+const url = new URL("/", Astro.site);
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PROFILE.fullName,
+  alternateName: PROFILE.nickname,
+  jobTitle: PROFILE.jobTitle,
+  url: url.href,
+  sameAs: SOCIALS.map((s) => s.href),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={PROFILE.description} />
+    <meta name="theme-color" content="#1a36e0" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={PROFILE.description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL("/og.jpg", url)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to work</a>
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <a href="#top" class="name">{PROFILE.name}</a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#experience" class="wide-only">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <h1>{PROFILE.headline}</h1>
+        <div class="intro">
+          <p>{PROFILE.intro}</p>
+        </div>
+      </section>
+      <Projects />
+      <About />
+      <Experience />
+      <Contact />
+    </main>
+
+    <script>
+      import "../scripts/scene.js";
+      import "../scripts/contact.js";
+    </script>
+  </body>
+</html>

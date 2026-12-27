@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
+import html
 import logging
 import httpx
 from pathlib import Path
@@ -63,18 +64,20 @@ class ContactMessage(BaseModel):
 
 
 def _contact_email_html(payload: ContactCreate) -> str:
+    # Visitors write these, so they must not be able to inject markup into the email.
+    name, email, message = (html.escape(v) for v in (payload.name, payload.email, payload.message))
     return f"""
-    <table width="100%" cellpadding="0" cellspacing="0" style="background:#050505;padding:32px 0;font-family:Arial,sans-serif;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#1a36e0;padding:32px 0;font-family:Arial,sans-serif;">
       <tr><td align="center">
-        <table width="560" cellpadding="0" cellspacing="0" style="background:#0F0F11;border:1px solid #222;border-radius:8px;overflow:hidden;">
-          <tr><td style="background:#00F0FF;padding:20px 28px;">
-            <span style="color:#050505;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:bold;">New Portfolio Message</span>
+        <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;">
+          <tr><td style="background:#ff5a1f;padding:20px 28px;">
+            <span style="color:#0a0f33;font-size:15px;font-weight:bold;">New portfolio message</span>
           </td></tr>
           <tr><td style="padding:28px;">
-            <p style="color:#A0A0A0;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 4px;">From</p>
-            <p style="color:#fff;font-size:18px;margin:0 0 18px;">{payload.name} &lt;{payload.email}&gt;</p>
-            <p style="color:#A0A0A0;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;">Message</p>
-            <p style="color:#e5e5e5;font-size:15px;line-height:1.7;margin:0;white-space:pre-wrap;">{payload.message}</p>
+            <p style="color:#5a608a;font-size:14px;margin:0 0 4px;">From</p>
+            <p style="color:#0a0f33;font-size:18px;margin:0 0 18px;">{name} &lt;{email}&gt;</p>
+            <p style="color:#5a608a;font-size:14px;margin:0 0 8px;">Message</p>
+            <p style="color:#0a0f33;font-size:15px;line-height:1.7;margin:0;white-space:pre-wrap;">{message}</p>
           </td></tr>
         </table>
       </td></tr>

@@ -1,0 +1,27 @@
+---
+import { ABOUT } from "../data.js";
+---
+
+<section id="about" class="flow" data-scene="8" aria-labelledby="motto">
+  <div class="copy screen">
+    <h2 id="motto">{ABOUT.motto}</h2>
+    {ABOUT.text.map((line) => <p>{line}</p>)}
+  </div>
+  <div class="copy lists">
+    <h3>What I work with</h3>
+    <p class="skills">{ABOUT.skills.join(", ")}.</p>
+    <h3>Credentials</h3>
+    <ul class="credentials">
+      {
+        ABOUT.credentials.map((c) => (
+          <li>
+            <strong>{c.name}</strong>
+            <span>
+              {c.issuer}, {c.year}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

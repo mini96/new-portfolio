@@ -1,0 +1,55 @@
+---
+import { PROJECTS, PROJECTS_LINK } from "../data.js";
+
+// Formation each project starts and ends on. See src/scene/states.js.
+const SCENES = [
+  [1, 2],
+  [3, 4],
+  [5, 6],
+  [7, 7],
+];
+---
+
+<div id="work">
+  {
+    PROJECTS.map((project, i) => {
+      const [start, end] = SCENES[i];
+      const plays = end > start;
+      return (
+        <section
+          class:list={["pinned", { short: !plays }]}
+          data-scene={start}
+          data-scene-end={plays ? end : undefined}
+          data-lead={plays ? undefined : -0.4}
+          aria-labelledby={project.id}
+        >
+          <div class="held">
+            <div class="copy">
+              <h2 id={project.id}>{project.title}</h2>
+              <p>{project.description}</p>
+              <ul class="meta">
+                {project.meta.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              {project.counter && (
+                <p class="counter">
+                  <span class="sr-only">{project.counter.total.toLocaleString("en-AU")}</span>
+                  <b aria-hidden="true" data-counter={plays ? start : start - 1} data-total={project.counter.total}>
+                    {project.counter.total.toLocaleString("en-AU")}
+                  </b>
+                  {project.counter.label}
+                </p>
+              )}
+              {i === PROJECTS.length - 1 && (
+                <a class="link" href={PROJECTS_LINK} target="_blank" rel="noopener">
+                  See the projects on LinkedIn
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+</div>
