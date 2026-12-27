@@ -368,6 +368,15 @@ textarea {
   font: 500 1.4rem/1.35 var(--display);
   resize: vertical;
 }
+/* Keeps the browser's autofill from tinting the field and turning the text white. */
+input:autofill {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-background-clip: text;
+}
+.extra {
+  position: absolute;
+  left: -9999px;
+}
 input:focus-visible,
 textarea:focus-visible {
   outline: none;
