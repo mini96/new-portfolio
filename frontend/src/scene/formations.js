@@ -68,6 +68,29 @@ function lake() {
   );
 }
 
+// Mixed stock: everything in one mound on the floor.
+function mound() {
+  const slots = [];
+  while (slots.length < COUNT) {
+    const x = (rand() * 2 - 1) * 20;
+    const z = (rand() * 2 - 1) * 20;
+    const y = rand() * 14;
+    if (Math.hypot(x, z) < 20 * (1 - y / 14)) slots.push([x, y + 0.6, z]);
+  }
+  slots.sort(byHeight);
+  slots[0] = [3, 1.2, 21];
+  return pack(slots, LAST_TO_FIRST);
+}
+
+// Five legal entities, laid out like the five on a die. Each gets 13 x 9 x 7 = 819
+// blocks, and 5 x 819 is 4,095, which leaves exactly one: the orange one.
+function entities() {
+  const slots = [];
+  for (const [x, z] of [[-16, -12], [16, -12], [0, 0], [-16, 12], [16, 12]]) box(slots, x, z, 13, 9, 7);
+  shuffle(slots).sort((a, b) => byHeight(b, a));
+  return pack([[0, 8.6, 0], ...slots], FIRST_TO_LAST);
+}
+
 // Unsorted leads: a loose ball with nothing lined up.
 function heap() {
   const slots = [];
@@ -161,7 +184,7 @@ export function buildFormations() {
     out.set([x, h + 1.4, 5.5, 0], 0);
     return out;
   };
-  return [lake(), heap(), towers(), cube(-11.5, false), cube(11.5, true), bars(), links(), ...STEPS.map(standOn)];
+  return [lake(), mound(), entities(), heap(), towers(), cube(-11.5, false), cube(11.5, true), bars(), links(), ...STEPS.map(standOn)];
 }
 
 export function buildSeeds() {

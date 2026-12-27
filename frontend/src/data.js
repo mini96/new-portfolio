@@ -17,6 +17,14 @@ export const PROFILE = {
 // `counter` labels the live number under a project. It counts blocks in the 3D scene.
 export const PROJECTS = [
   {
+    id: "lumicare-inventory",
+    title: "Five companies walk into a stockroom",
+    description:
+      "Lumicare’s inventory covers five separate legal entities, and stock has never been great at paperwork. I set the whole thing up, so every item knows exactly which company it belongs to.",
+    meta: ["Inventory setup, five legal entities", "Lumicare", "2026"],
+    counter: "blocks sorted",
+  },
+  {
     id: "lead-allocation",
     title: "Every lead deserves a good home",
     description:

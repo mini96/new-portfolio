@@ -277,7 +277,7 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
       uStagger: A.stagger ?? 1.4,
       uStateA: [A.wave, A.mess, sway(A), A.orange],
       uStateB: [B.wave, B.mess, sway(B), B.orange],
-      uPinch: from === 1 ? [0, 11, 0, 1] : NONE,
+      uPinch: A.pinch ?? NONE,
       uRipples: new Float32Array(ripples.flatMap((r) => [r.x, r.z, clock - r.born, clock - r.born < 6 ? r.strength : 0])),
       uRayFrom: eye,
       uRayDir: aim,
