@@ -153,9 +153,16 @@ a {
 html:not(.has-scene) .nav {
   position: absolute;
 }
-.name {
+.nav .name {
   white-space: nowrap;
   font-weight: 600;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+:is(.at-home, html:not(.has-scene)) .name {
+  opacity: 0;
+  visibility: hidden;
 }
 .is-filled .nav {
   color: var(--ink);

@@ -1,8 +1,41 @@
+import { checkBotId } from "botid/server";
+
 // Vercel Function behind the contact form. Emails each message through Resend.
 const LIMITS = { name: 120, email: 200, message: 5000 };
 const EMAIL = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
 
-const answer = (status, error) => Response.json(error ? { error } : { ok: true }, { status });
+const MAX_BYTES = 40_000;
+
+// At most 5 messages per visitor every 10 minutes. Each running instance keeps its own count, so
+// this slows a flood down; a Vercel Firewall rule is what enforces it everywhere.
+const WINDOW = 10 * 60 * 1000;
+const PER_WINDOW = 5;
+const recent = new Map();
+
+function tooMany(ip) {
+  const now = Date.now();
+  for (const [key, times] of recent) {
+    if (now - times.at(-1) > WINDOW) recent.delete(key);
+  }
+  const times = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW);
+  if (times.length >= PER_WINDOW) return true;
+  recent.set(ip, [...times, now]);
+  return false;
+}
+
+// If the check itself breaks, let the message through: the other checks still apply, and losing a
+// real enquiry is worse than one piece of spam.
+async function isBot() {
+  try {
+    return (await checkBotId()).isBot;
+  } catch (error) {
+    console.error("Bot check could not run", error);
+    return false;
+  }
+}
+
+const answer = (status, error) =>
+  Response.json(error ? { error } : { ok: true }, { status, headers: { "Cache-Control": "no-store" } });
 
 export async function POST(request) {
   const { RESEND_API_KEY, PUBLIC_CONTACT_EMAIL, CONTACT_FROM } = process.env;
@@ -17,9 +50,15 @@ export async function POST(request) {
     return answer(403, "Wrong origin");
   }
 
+  // Vercel sets this header itself, so a visitor can't fake it.
+  if (tooMany(request.headers.get("x-real-ip") ?? "unknown")) return answer(429, "Too many messages");
+  if (await isBot()) return answer(403, "Looks automated");
+
   let body;
   try {
-    body = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BYTES) return answer(413, "Message too long");
+    body = JSON.parse(raw);
   } catch {
     return answer(400, "Invalid message");
   }

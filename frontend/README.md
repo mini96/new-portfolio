@@ -27,6 +27,16 @@ email the Resend account was opened with. That must match `PUBLIC_CONTACT_EMAIL`
 Without `PUBLIC_CONTACT_EMAIL`, the form is replaced by a link to LinkedIn. `yarn start` serves
 the page only, so use `vercel dev` to run the form locally.
 
+## Keeping the form safe
+
+`api/contact.js` checks each message with [Vercel BotID](https://vercel.com/docs/botid), a hidden
+field, the page it came from, a limit of 5 messages per visitor every 10 minutes, and length limits.
+BotID needs OIDC to be on in the Vercel project (it is by default). If the check can't run, the
+message still goes through and the function log says why.
+
+The security headers are in `vercel.json`. `'unsafe-eval'` is there for BotID, whose script is served
+by Vercel and changes over time. Scripts can still only come from this site.
+
 ## How the scene works
 
 There are 4,096 blocks and one of them is orange. Each shape is a list of 4,096 positions, and
