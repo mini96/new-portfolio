@@ -8,6 +8,8 @@ const LENS = Math.tan((14 * Math.PI) / 180);
 const SUN = normalize([-0.6, 0.76, 0.3]);
 const NONE = [0, 0, 0, 0];
 const DEFAULT_STAGGER = 1.4;
+const MAX_RATIO = 1.5; // edges are already antialiased, so sharper than this only costs frames
+const TRAVEL = 1; // seconds to go straight from one formation to another
 
 const linear = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
 
@@ -157,13 +159,17 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     roomy = width >= 640 && width > height;
-    const ratio = Math.min(devicePixelRatio || 1, still ? 1 : 2) * quality;
+    timeline.measure();
+    sharpen();
+  }
+
+  function sharpen() {
+    const ratio = Math.min(devicePixelRatio || 1, still ? 1 : MAX_RATIO) * quality;
     // Setting either of these clears the canvas, so only do it when they change.
     const w = Math.round(width * ratio);
     const h = Math.round(height * ratio);
     if (canvas.width !== w) canvas.width = w;
     if (canvas.height !== h) canvas.height = h;
-    timeline.measure();
     dirty = true;
   }
 
@@ -215,13 +221,25 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
   // ---- one frame ------------------------------------------------------------
   let clock = 0;
   let t = 0;
+  let speed = 0;
+  let travel = null; // a trip straight to another formation, started by the menu
   let dirty = true;
 
-  function draw() {
+  /** Which two formations to draw, how far between them, and how far the orange block has come forward. */
+  function moment() {
+    if (travel?.move > 0) {
+      const { from, to, move } = travel;
+      const final = from === FILLED ? 1 - move : to === FILLED ? move : 0;
+      return { from: Math.min(from, LAST), to: Math.min(to, LAST), move, final };
+    }
     const final = clamp(t - LAST);
-    const from = final > 0 ? LAST : Math.min(LAST, Math.floor(t));
-    const to = Math.min(LAST, from + 1);
-    const move = final > 0 ? 0 : t - from;
+    const from = Math.min(LAST, Math.floor(t));
+    return { from, to: Math.min(LAST, from + 1), move: final > 0 ? 0 : t - from, final };
+  }
+
+  function draw({ from, to, move, final }) {
+    // 0 on the lake, 1 once there is a floor to stand on.
+    const ground = smooth(mix(from ? 1 : 0, to ? 1 : 0, move));
     const A = STATES[from];
     const B = STATES[to];
     const sway = (s) => (s.sway ? Math.sin(clock * 0.28) * s.sway : 0);
@@ -275,14 +293,14 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
     const shared = {
       uTime: clock,
       uMove: move,
-      uStagger: A.stagger ?? DEFAULT_STAGGER,
+      uStagger: (!travel && A.stagger) || DEFAULT_STAGGER,
       uStateA: [A.wave, A.mess, sway(A), A.orange],
       uStateB: [B.wave, B.mess, sway(B), B.orange],
-      uPinch: A.pinch ?? NONE,
+      uPinch: (!travel && A.pinch) || NONE,
       uRipples: new Float32Array(ripples.flatMap((r) => [r.x, r.z, clock - r.born, clock - r.born < 6 ? r.strength : 0])),
       uRayFrom: eye,
       uRayDir: aim,
-      uPush: pointer.force * smooth(clamp(t)) * (1 - rise),
+      uPush: pointer.force * ground * (1 - rise),
       uHero: hero,
       uHeroPose: pose,
       uLight: light,
@@ -294,7 +312,7 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
       uSun: SUN,
       uFog: [fogNear, fogFar],
       uFlat: smooth(clamp((final - 0.68) / 0.3)),
-      uFloor: smooth(clamp(t)),
+      uFloor: ground,
       ...colors,
     };
 
@@ -315,11 +333,13 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
     // The floor is only there to catch shadows, so it never hides anything.
-    gl.depthMask(false);
-    floor.use();
-    floor.set(shared);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    gl.depthMask(true);
+    if (ground > 0) {
+      gl.depthMask(false);
+      floor.use();
+      floor.set(shared);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.depthMask(true);
+    }
 
     blocks.use();
     blocks.set(shared);
@@ -329,29 +349,95 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
   // ---- loop -----------------------------------------------------------------
   let raf = 0;
   let previous = 0;
-  let slowFrames = 0;
-  let countedFrames = 0;
+  let scrolled = scrollY;
+  let drawn = -1;
+  let frames = 0;
+  let elapsed = 0;
   let crawling = 0;
+  let trial = null; // the pace and quality before the last cut in resolution
+  let decided = false;
 
-  /** Drop resolution, then ambient motion, until frames arrive on time. */
-  function keepUp(dt) {
-    countedFrames++;
-    if (dt > 0.12 && ++crawling >= 5) {
-      still = true;
-      quality = 0.8;
-      return resize();
+  function drawOnScrollOnly() {
+    still = true;
+    quality = 0.8;
+    sharpen();
+  }
+
+  /** Trade resolution for a smooth pace, and give up ambient motion only when that isn't enough. */
+  function keepUp(gap) {
+    if (gap > 0.12) {
+      if (++crawling >= 5) drawOnScrollOnly();
+      return;
     }
-    if (dt > 0.042) slowFrames++; // phones in low power mode run at 30fps, and that is fine
-    if (countedFrames < 40 && slowFrames < 12) return;
-    if (slowFrames >= 12) {
-      if (quality > 0.7) quality -= 0.2;
-      else {
-        still = true;
-        quality = 0.8;
-      }
-      resize();
+    elapsed += gap;
+    if (++frames < 40) return;
+    const pace = elapsed / frames;
+    frames = elapsed = 0;
+
+    // Fewer pixels didn't help, so something else sets the pace, such as a phone saving power at 30fps.
+    if (trial && pace > trial.pace * 0.92) {
+      quality = trial.quality;
+      decided = true;
+      sharpen();
     }
-    countedFrames = slowFrames = 0;
+    trial = null;
+
+    if (!decided && pace > 0.0205 && quality > 0.6) {
+      trial = { pace, quality };
+      quality = quality === 1 ? 0.7 : 0.55;
+      sharpen();
+    } else if (pace > 0.042) drawOnScrollOnly();
+  }
+
+  /** Follow the scroll position like a weight on a soft spring, so uneven wheel steps still look even. */
+  function follow(goal, dt) {
+    const stiffness = 11;
+    const gap = t - goal;
+    const pull = (speed + stiffness * gap) * dt;
+    const fade = Math.exp(-stiffness * dt);
+    t = goal + (gap + pull) * fade;
+    speed = (speed - stiffness * pull) * fade;
+    if (Math.abs(t - goal) < 0.0004 || gap * (t - goal) < 0) {
+      t = goal;
+      speed = 0;
+    }
+  }
+
+  /** Finish the shape that was forming, then go straight to the new one. */
+  function advance(dt) {
+    travel.time += dt;
+    const { start, from, settle, time } = travel;
+    if (time < settle) {
+      t = mix(start, from, smooth(time / settle));
+      return;
+    }
+    t = from;
+    travel.move = clamp((time - settle) / TRAVEL);
+    if (travel.move < 1) return;
+    t = travel.to;
+    speed = 0;
+    const { next } = travel;
+    travel = null;
+    if (next !== undefined && next !== t) depart(next);
+  }
+
+  function depart(to) {
+    const from = Math.round(t);
+    travel = { start: t, from, to, settle: Math.abs(from - t) * 0.6, time: 0, move: 0 };
+  }
+
+  /**
+   * Take the scene straight to where it belongs at scroll position `y`, skipping what is in between.
+   * Returns how many seconds to wait before showing the words there.
+   */
+  function travelTo(y) {
+    const to = Math.round(timeline.at(y));
+    if (travel) travel.next = to;
+    else depart(to);
+    const left = travel.settle + TRAVEL - travel.time;
+    const queued = travel.to === to ? 0 : TRAVEL;
+    // The contact page is dark text on orange, so its words wait for the orange to arrive.
+    return left + queued - TRAVEL * (to === FILLED ? 0.2 : 0.5);
   }
 
   function frame(now) {
@@ -361,16 +447,20 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
     const dt = Math.min(gap, 0.05);
     const reduced = calm.matches;
 
-    let goal = timeline.at(scrollY);
-    if (reduced) goal = Math.round(goal);
-    if (reduced || Math.abs(goal - t) < 0.0004) {
-      dirty ||= goal !== t;
-      t = goal;
+    // Jumping far in one go, with the End key for example, should not replay the whole page.
+    const goal = timeline.at(scrollY);
+    const jumped = Math.abs(scrollY - scrolled) > height * 1.5;
+    scrolled = scrollY;
+    if (reduced) {
+      travel = null;
+      dirty ||= Math.round(goal) !== t;
+      t = Math.round(goal);
     } else {
-      // A jump from the menu should not replay the whole page.
-      if (Math.abs(goal - t) > 1.6) t = goal - Math.sign(goal - t) * 1.2;
-      t += (goal - t) * (1 - Math.exp(-dt * 6.5));
-      dirty = true;
+      if (jumped && !travel && Math.abs(goal - t) > 1.5) depart(Math.round(goal));
+      if (travel) advance(dt);
+      else if (goal !== t) follow(goal, dt);
+      else speed = 0;
+      dirty ||= t !== drawn || Boolean(travel);
     }
 
     pointer.force *= Math.exp(-dt * 1.6);
@@ -380,7 +470,7 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
       pointer.lean[1] += (pointer.y - pointer.lean[1]) * ease;
     }
 
-    const filled = t >= FILLED - 0.001;
+    const filled = !travel && t >= FILLED - 0.001;
     const ambient = !reduced && !still && !filled;
     if (ambient) {
       clock += dt;
@@ -393,8 +483,12 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
     }
     if (ambient || dirty) {
       dirty = false;
-      draw();
-      onFrame?.(t);
+      drawn = t;
+      const picture = moment();
+      draw(picture);
+      // Halfway through a trip the words are hidden, so that is when the numbers change over.
+      const settled = travel?.move > 0.25 ? travel.to : t;
+      onFrame?.(picture.final > 0 ? LAST + picture.final : settled, settled);
     }
   }
   let nextPulse = 0.8;
@@ -428,6 +522,7 @@ export function startScene(canvas, { onReady, onFrame } = {}) {
   });
 
   begin();
+  return { travelTo };
 }
 
 /** The share of blocks, 0 to 1, that have landed while the timeline runs from `segment` to `segment + 1`. */

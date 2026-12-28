@@ -28,6 +28,7 @@ float water(vec2 p){
   float h = sin(p.x*.13+uTime*.7)*.9 + sin(p.y*.17-uTime*.55+p.x*.05)*.8 + sin((p.x+p.y)*.27+uTime*1.1)*.28;
   for(int i=0;i<6;i++){
     vec4 r=uRipples[i];
+    if(r.w<=0.) continue;
     float d=distance(p,r.xy), front=r.z*15.;
     float band=(d-front)/3.6;
     h += r.w*2.1*exp(-band*band)*cos(band*2.2)*exp(-r.z*.85)*smoothstep(1.,5.,d);
@@ -36,7 +37,7 @@ float water(vec2 p){
 }
 
 vec3 place(vec3 p, vec4 state){
-  p.y += state.x > .001 ? water(p.xz)*state.x : 0.;
+  if(state.x > .001) p.y += water(p.xz)*state.x;
   p += (sin(uTime*.6+aSeed.xyz*6.28)*.45)*state.y;
   return rotY(state.z)*p;
 }

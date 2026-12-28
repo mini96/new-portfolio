@@ -80,6 +80,10 @@ a {
   outline-offset: 4px;
   border-radius: 2px;
 }
+/* Sections take focus after a menu click, for keyboards and screen readers. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
 ::selection {
   background: var(--orange);
   color: var(--ink);
@@ -543,5 +547,12 @@ footer a {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- short, wide windows: keep project titles clear of the menu ---------- */
+@media (max-height: 700px) and (min-width: 640px) and (orientation: landscape) {
+  .held {
+    padding-top: 64px;
   }
 }
